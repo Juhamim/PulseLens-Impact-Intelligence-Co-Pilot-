@@ -1,7 +1,22 @@
-// Initialize the wasm module before exposing the fetch handler.
-// Cloudflare Pages routes HTTP requests to this fetch export.
-import init, { fetch as workerFetch } from './cf_worker.js';
+// Lazy-initialize the wasm worker module on first request.
+// This avoids Cloudflare's bundler invoking exports before wasm is ready.
+let workerModule = null;
+let initPromise = null;
 
-await init();
+async function getWorker() {
+    if (!workerModule) {
+        if (!initPromise) {
+            initPromise = (async () => {
+                workerModule = await import('./cf_worker.js');
+                await workerModule.default?.();
+            })();
+        }
+        await initPromise;
+    }
+    return workerModule;
+}
 
-export { workerFetch as fetch };
+export async function fetch(req, env, ctx) {
+    const mod = await getWorker();
+    return mod.fetch(req, env, ctx);
+}
