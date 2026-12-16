@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local `wrangler dev` (never commit .dev.vars)
+GEMINI_API_KEY=your-google-gemini-api-key
+GEMINI_MODEL=gemini-2.5-flash
+# Optional: route through Cloudflare AI Gateway
+# GEMINI_API_BASE_URL=https://gateway.ai.cloudflare.com/v1/<ACCOUNT_ID>/<GATEWAY_ID>/google-ai-studio/v1beta

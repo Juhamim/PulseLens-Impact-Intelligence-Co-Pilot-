@@ -1,0 +1,20 @@
+# Build outputs
+/target/
+/build/
+crates/frontend/dist/
+*.zip
+*.wasm
+
+# Cloudflare / Wrangler local artifacts & secrets
+.wrangler/
+.dev.vars
+node_modules/
+
+# Local secrets & environment files (NEVER commit)
+llm.txt
+.env
+.env.*
+
+# Editor / OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Fira Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, monospace;
+
+  /* Brand palette */
+  --color-trust-900: #0f172a;
+  --color-trust-800: #1e3a8a;
+  --color-trust-700: #1e40af;
+  --color-trust-600: #2563eb;
+  --color-trust-50: #eff6ff;
+  --color-trust-100: #dbeafe;
+
+  /* Semantic status colors (paired with icons/text, never color alone) */
+  --color-critical-900: #7f1d1d;
+  --color-critical-600: #dc2626;
+  --color-critical-50: #fef2f2;
+  --color-watch-900: #78350f;
+  --color-watch-600: #d97706;
+  --color-watch-50: #fffbeb;
+  --color-bright-900: #14532d;
+  --color-bright-600: #15803d;
+  --color-bright-50: #f0fdf4;
+  --color-on-track-900: #1e3a8a;
+  --color-on-track-600: #2563eb;
+  --color-on-track-50: #eff6ff;
+
+  /* Gradient tokens */
+  --gradient-primary: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+  --gradient-surface: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.2) 100%);
+  --gradient-critical: linear-gradient(135deg, #fecaca 0%, #fee2e2 100%);
+  --gradient-watch: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  --gradient-bright: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  --gradient-on-track: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+
+  /* 3D depth shadows */
+  --shadow-3d-sm: 0 2px 4px -1px rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.04);
+  --shadow-3d: 0 10px 25px -5px rgb(0 0 0 / 0.12), 0 8px 10px -6px rgb(0 0 0 / 0.08);
+  --shadow-3d-lg: 0 20px 40px -10px rgb(0 0 0 / 0.16), 0 12px 20px -10px rgb(0 0 0 / 0.1);
+  --shadow-3d-xl: 0 25px 50px -12px rgb(0 0 0 / 0.2), 0 15px 30px -15px rgb(0 0 0 / 0.12);
+  --shadow-glow-blue: 0 0 20px rgba(37, 99, 235, 0.28);
+  --shadow-glow-blue-lg: 0 12px 30px -6px rgba(37, 99, 235, 0.35);
+  --shadow-glow-amber: 0 0 20px rgba(217, 119, 6, 0.25);
+  --shadow-glow-amber-lg: 0 12px 30px -6px rgba(217, 119, 6, 0.32);
+  --shadow-glow-emerald: 0 0 20px rgba(21, 128, 61, 0.25);
+  --shadow-glow-emerald-lg: 0 12px 30px -6px rgba(21, 128, 61, 0.32);
+  --shadow-glow-red: 0 0 20px rgba(220, 38, 38, 0.25);
+  --shadow-glow-red-lg: 0 12px 30px -6px rgba(220, 38, 38, 0.32);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background: var(--color-trust-50);
+  }
+
+  .tabular-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Selection color */
+  ::selection {
+    background: rgba(37, 99, 235, 0.2);
+    color: var(--color-trust-900);
+  }
+}
+
+@layer components {
+  /* Glow shadow utilities */
+  .shadow-glow-blue {
+    box-shadow: var(--shadow-glow-blue);
+  }
+  .shadow-glow-amber {
+    box-shadow: var(--shadow-glow-amber);
+  }
+  .shadow-glow-emerald {
+    box-shadow: var(--shadow-glow-emerald);
+  }
+  .shadow-glow-red {
+    box-shadow: var(--shadow-glow-red);
+  }
+  .shadow-glow-blue-lg {
+    box-shadow: var(--shadow-glow-blue-lg);
+  }
+  .shadow-glow-amber-lg {
+    box-shadow: var(--shadow-glow-amber-lg);
+  }
+  .shadow-glow-emerald-lg {
+    box-shadow: var(--shadow-glow-emerald-lg);
+  }
+  .shadow-glow-red-lg {
+    box-shadow: var(--shadow-glow-red-lg);
+  }
+
+  /* Glassmorphism card */
+  .glass {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: var(--shadow-3d);
+  }
+
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(226, 232, 240, 0.6);
+    box-shadow: var(--shadow-3d-lg);
+  }
+
+  /* 3D lifted card on hover */
+  .card-3d {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease,
+      border-color 0.25s ease;
+    transform: perspective(1000px) rotateX(0) rotateY(0);
+    transform-style: preserve-3d;
+  }
+
+  .card-3d:hover {
+    transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) scale(1.02);
+    box-shadow: var(--shadow-3d-xl);
+    border-color: rgba(37, 99, 235, 0.25);
+  }
+
+  .card-3d:active {
+    transform: perspective(1000px) rotateX(1deg) rotateY(-1deg) scale(1.01);
+  }
+
+  /* Inner depth shadow for 3D effect */
+  .depth-inner {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .depth-inner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(0, 0, 0, 0.03) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Badge pill with subtle 3D */
+  .badge-3d {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    box-shadow: var(--shadow-3d-sm);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  /* Animated gradient background blobs */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    z-index: 0;
+    animation: float 10s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .blob-1 {
+    top: -10%;
+    left: -10%;
+    width: 40vw;
+    height: 40vw;
+    background: #2563eb;
+    animation-delay: 0s;
+  }
+
+  .blob-2 {
+    bottom: -10%;
+    right: -10%;
+    width: 35vw;
+    height: 35vw;
+    background: #15803d;
+    animation-delay: -3s;
+  }
+
+  .blob-3 {
+    top: 30%;
+    left: 50%;
+    width: 30vw;
+    height: 30vw;
+    background: #d97706;
+    animation-delay: -6s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 40px) scale(0.95); }
+  }
+
+  /* Entrance fade-in */
+  .fade-in {
+    animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .stagger-1 { animation-delay: 0.05s; }
+  .stagger-2 { animation-delay: 0.1s; }
+  .stagger-3 { animation-delay: 0.15s; }
+  .stagger-4 { animation-delay: 0.2s; }
+
+  /* Pulse for live indicators */
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.6); }
+    70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+  }
+
+  .live-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: #2563eb;
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Scrollbar hide for clean look */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+}
