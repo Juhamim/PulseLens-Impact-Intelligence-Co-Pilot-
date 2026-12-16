@@ -7,6 +7,9 @@
 !/build/worker/
 !/crates/frontend/dist/
 
+# Not needed for deployment
+build/dry-run/
+
 # Cloudflare / Wrangler local artifacts & secrets
 .wrangler/
 .dev.vars
