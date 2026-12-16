@@ -4,7 +4,7 @@
   "main": "build/worker/shim.mjs",
   "compatibility_date": "2026-12-16",
   "build": {
-    "command": "true"
+    "command": "echo PulseLens prebuilt"
   },
   "assets": {
     "directory": "crates/frontend/dist",
@@ -24,7 +24,8 @@
     }
   ],
   "vars": {
-    "GEMINI_MODEL": "gemini-2.5-flash"
+    "GEMINI_MODEL": "gemini-2.5-flash",
+    "GOOGLE_CLOUD_PROJECT_NUMBER": "669931234613"
   },
   "observability": {
     "enabled": true,
