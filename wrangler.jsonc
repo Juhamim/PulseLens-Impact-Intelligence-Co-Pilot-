@@ -3,7 +3,7 @@
   "main": "build/worker/shim.mjs",
   "compatibility_date": "2026-12-16",
   "build": {
-    "command": "cd crates/frontend && trunk build --release && cd ../.. && worker-build --manifest-path crates/worker/Cargo.toml --release"
+    "command": "(command -v trunk >/dev/null 2>&1 || cargo install trunk --locked) && cd crates/frontend && trunk build --release && cd ../.. && worker-build --manifest-path crates/worker/Cargo.toml --release"
   },
   "assets": {
     "directory": "crates/frontend/dist",
