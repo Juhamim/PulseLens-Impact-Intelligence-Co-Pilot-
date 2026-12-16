@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseLens — Impact Intelligence Co-Pilot</title>
+    <meta
+      name="description"
+      content="Deterministic impact intelligence co-pilot for NGO programme managers."
+    />
+    <meta name="pulselens-api-url" content="" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/main-b7a17ac8c9fcba0b.css" integrity="sha384-/MoCD7VSgh+x4Ujlit1lzWxKw8nk1KoSS/ln9SveaoC/V1JVP3BUI1rNWWNlg70y"/>
+    
+<script type="module">
+import init, * as bindings from '/frontend-9e58c8aee246d33f.js';
+
+const wasm = await init({ module_or_path: '/frontend-8eaf2f815b89f259_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  <link rel="modulepreload" href="/frontend-9e58c8aee246d33f.js" crossorigin="anonymous" integrity="sha384-Vu8J1wU91zYdXO7Evxg65rl6GLD3xSczlR0NbxROHKQpJkMG737T/dyy1s0wQZuz"><link rel="preload" href="/frontend-8eaf2f815b89f259_bg.wasm" crossorigin="anonymous" integrity="sha384-w3nbrdaSySwsKkdw7SJWMuMieiJuI0ph4XedUDqj7I8DEbxErFbuDfmgx/5wwEdW" as="fetch" type="application/wasm"></head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+    <noscript>
+      <div style="padding: 2rem; font-family: sans-serif;">
+        PulseLens requires WebAssembly enabled in your browser.
+      </div>
+    </noscript>
+  </body>
+</html>

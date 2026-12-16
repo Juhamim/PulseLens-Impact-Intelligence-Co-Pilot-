@@ -1,9 +1,10 @@
 # Build outputs
 /target/
-/build/
-crates/frontend/dist/
 *.zip
-*.wasm
+
+# Pre-built deployment artifacts (committed for cloud deployment without Rust toolchain)
+!/build/
+!crates/frontend/dist/
 
 # Cloudflare / Wrangler local artifacts & secrets
 .wrangler/

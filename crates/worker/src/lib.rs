@@ -11,6 +11,7 @@ use shared::{
     AnalysisRun, AnalyzeRequest, ApiErrorBody, AskRequest, ChatTurn, HealthResponse,
 };
 use wasm_bindgen::JsValue;
+use worker::wasm_bindgen::JsCast;
 use worker::*;
 
 const MAX_REQUEST_BYTES: usize = 2 * 1024 * 1024;
