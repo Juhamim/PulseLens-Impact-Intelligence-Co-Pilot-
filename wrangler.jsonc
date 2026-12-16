@@ -19,7 +19,7 @@
     {
       "binding": "PULSELENS_DB",
       "database_name": "pulselens-db",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+      "database_id": "c382aa79-f5ee-40b0-a7e8-59b1101f738a"
     }
   ],
   "vars": {
