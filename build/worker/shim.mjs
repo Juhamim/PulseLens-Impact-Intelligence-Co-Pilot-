@@ -1,7 +1,8 @@
-import { __worker_init_state, fetch as workerFetch } from './cf_worker.js';
+// Initialize the wasm module on load, then expose the fetch handler
+// for Cloudflare Pages to route HTTP requests to.
+import init, { fetch as workerFetch } from './cf_worker.js';
 
-// Initialize the worker state on module load
-__worker_init_state();
+// Start wasm initialization immediately when the module loads
+void init().catch(() => {});
 
-// Re-export fetch for Cloudflare Pages Functions
 export { workerFetch as fetch };

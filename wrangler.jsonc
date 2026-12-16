@@ -1,10 +1,9 @@
 {
   "name": "pulselens",
-  "account_id": "164bebacefa18a2caee962d638e42f47",
-  "main": "build/worker/shim.mjs",
+  "main": "crates/worker/build/worker/shim.mjs",
   "compatibility_date": "2026-12-16",
   "build": {
-    "command": "true"
+    "command": "cd crates/frontend && trunk build --release && cd ../worker && worker-build --release"
   },
   "assets": {
     "directory": "crates/frontend/dist",
@@ -20,7 +19,7 @@
     {
       "binding": "PULSELENS_DB",
       "database_name": "pulselens-db",
-      "database_id": "c382aa79-f5ee-40b0-a7e8-59b1101f738a"
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
     }
   ],
   "vars": {
