@@ -1,5 +1,6 @@
 {
   "name": "pulselens",
+  "account_id": "164bebacefa18a2caee962d638e42f47",
   "main": "build/worker/shim.mjs",
   "compatibility_date": "2026-12-16",
   "build": {
